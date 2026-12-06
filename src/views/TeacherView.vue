@@ -192,7 +192,7 @@ function countFor(key) {
         <div class="section-head" v-reveal>
           <span class="section-head__no">03 / 课例资源</span>
           <h2>课例材料，在线可看</h2>
-          <p>共 {{ teacher.resources.length }} 项过程性资源：教学课件、文档、互动应用与课堂记录。</p>
+          <p>共 {{ teacher.resources.length }} 项过程性资源：教学课件、文档、互动应用、课堂实录与课堂记录。</p>
         </div>
 
         <div class="filters" role="tablist" aria-label="资源分类">
@@ -223,7 +223,7 @@ function countFor(key) {
 
         <p class="res-note">
           <AppIcon name="eye" :size="14" />
-          PowerPoint 课件已逐页转换为网页图片，Word 文档已转换为可读网页；所有文档仅支持在线预览，不提供原文件下载。互动应用首次打开需要联网。
+          PowerPoint 课件已逐页转换为网页图片，Word 文档已转换为可读网页；所有文档仅支持在线预览，不提供原文件下载。互动应用与课堂实录需要联网。
         </p>
       </div>
     </section>

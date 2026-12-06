@@ -34,6 +34,7 @@ onUnmounted(() => window.removeEventListener('scroll', onScroll))
       <nav class="nav__links" aria-label="主导航">
         <RouterLink to="/" class="nav__link nav__link--home" exact-active-class="is-active">首页</RouterLink>
         <RouterLink to="/research" class="nav__link" active-class="is-active">研究概况</RouterLink>
+        <RouterLink to="/reports" class="nav__link" active-class="is-active">调研报告</RouterLink>
         <RouterLink
           v-for="teacher in teachers"
           :key="teacher.slug"

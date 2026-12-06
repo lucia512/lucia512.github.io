@@ -100,6 +100,17 @@ DOCX = [
     },
 ]
 
+REPORTS = [
+    {
+        "slug": "survey",
+        "src": ROOT / "调研报告" / "初中调查问卷分析报告（含图表）.docx",
+    },
+    {
+        "slug": "literature",
+        "src": ROOT / "调研报告" / "生成式AI伦理素养培育研究（文献综述）.docx",
+    },
+]
+
 APPS = [
     {
         "teacher": "yang",
@@ -112,6 +123,24 @@ APPS = [
         "slug": "lab",
         "src": ROOT / "慧眼识AI，理性辨真假" / "课程学习资源" / "AI真相验证实验室.html",
         "out": "ai-truth-lab.html",
+    },
+    {
+        "teacher": "liu",
+        "slug": "eval-teacher",
+        "src": ROOT / "摘掉AI的“有色眼镜”" / "摘掉AI的“有色眼镜”课程资源包" / "《AI算法偏见课堂评价表》教师看板.html",
+        "out": "liu-eval-teacher.html",
+    },
+    {
+        "teacher": "liu",
+        "slug": "eval-student",
+        "src": ROOT / "摘掉AI的“有色眼镜”" / "摘掉AI的“有色眼镜”课程资源包" / "《AI算法偏见课堂评价表》学生答题页面.html",
+        "out": "liu-eval-student.html",
+    },
+    {
+        "teacher": "liu",
+        "slug": "scoreboard",
+        "src": ROOT / "摘掉AI的“有色眼镜”" / "摘掉AI的“有色眼镜”课程资源包" / "《小组积分表》.html",
+        "out": "liu-scoreboard.html",
     },
 ]
 
@@ -277,6 +306,7 @@ def main() -> None:
     manifest: dict[str, dict] = {
         "yang": {},
         "liu": {},
+        "reports": {},
     }
 
     for item in PPTX:
@@ -295,6 +325,12 @@ def main() -> None:
         docs.setdefault(item["teacher"], {})[item["slug"]] = build_docx(item)
     for teacher, value in docs.items():
         manifest[teacher]["docs"] = value
+
+    report_docs: dict[str, dict] = {}
+    for item in REPORTS:
+        print(f"[report] {item['slug']} ...")
+        report_docs[item["slug"]] = build_docx({"teacher": "reports", **item})
+    manifest["reports"]["docs"] = report_docs
 
     apps = build_apps()
     for teacher, value in apps.items():

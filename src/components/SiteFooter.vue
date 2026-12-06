@@ -22,6 +22,7 @@ function scrollToTop() {
         <div class="footer__col">
           <span class="footer__label">课题页面</span>
           <RouterLink to="/research">研究概况<span>背景 · 问题 · 设计</span></RouterLink>
+          <RouterLink to="/reports">调研报告<span>问卷分析 · 文献综述</span></RouterLink>
           <RouterLink to="/">首页<span>课题展示</span></RouterLink>
         </div>
         <div class="footer__col">

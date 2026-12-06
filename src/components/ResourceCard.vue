@@ -16,6 +16,7 @@ const ghost = computed(() => (props.resource.title || '文').slice(0, 1))
   <RouterLink
     :to="`/preview/${resource.id}`"
     class="res-card"
+    :class="{ 'res-card--wide': resource.kind === 'video' }"
     :style="{ '--card-accent': accent, '--card-soft': soft }"
     :aria-label="`${resource.title}，在线预览`"
   >
@@ -23,16 +24,19 @@ const ghost = computed(() => (props.resource.title || '文').slice(0, 1))
       <span class="res-badge">{{ resource.badge }}</span>
 
       <img
-        v-if="resource.kind === 'slides' || resource.kind === 'app'"
+        v-if="['slides', 'app', 'video'].includes(resource.kind)"
         class="res-cover__img"
         :src="asset(resource.cover)"
         :alt="`${resource.title} 预览`"
       />
+      <span v-if="resource.kind === 'video'" class="res-play" aria-hidden="true">
+        <AppIcon name="play" :size="20" />
+      </span>
 
       <template v-else-if="resource.kind === 'doc'">
         <div class="res-doc">
           <span class="res-doc__ghost" aria-hidden="true">{{ ghost }}</span>
-          <span class="res-doc__kicker">TEACHING DOCUMENT</span>
+          <span class="res-doc__kicker">{{ resource.group === 'reports' ? 'RESEARCH REPORT' : 'TEACHING DOCUMENT' }}</span>
           <strong class="res-doc__title">{{ resource.title }}</strong>
           <span class="res-doc__rule"></span>
           <span class="res-doc__hint">网页全文阅读 · 仅在线预览</span>

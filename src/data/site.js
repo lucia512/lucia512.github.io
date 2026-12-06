@@ -80,6 +80,22 @@ function appResource(teacher, slug, extra) {
   }
 }
 
+function reportResource(slug, extra) {
+  const doc = media.reports.docs[slug]
+  return {
+    id: `report-${slug}`,
+    teacher: 'reports',
+    kind: 'doc',
+    group: 'reports',
+    typeLabel: '调研报告',
+    badge: 'DOCX',
+    meta: `DOCX · ${formatSize(doc.size)}`,
+    preview: doc.preview,
+    tags: ['调研资料', '仅在线预览'],
+    ...extra,
+  }
+}
+
 function galleryResource(teacher, extra) {
   const images = media[teacher].qr.map((item) => ({
     ...item,
@@ -164,9 +180,49 @@ const LIU_RESOURCES = [
     title: '教学案例',
     desc: '生成式 AI 伦理教学应用案例，完整呈现设计背景、实施路径与反思。',
   }),
+  appResource('liu', 'eval-teacher', {
+    title: 'AI 算法偏见 · 课堂评价表（教师看板）',
+    desc: '汇总学生自评与互评，查看各小组在偏见认知、成因理解、课堂参与与 AI 向善等维度的表现。',
+  }),
+  appResource('liu', 'eval-student', {
+    title: 'AI 算法偏见 · 课堂评价表（学生答题页）',
+    desc: '学生随堂完成 AI 算法偏见自评，提交结果汇入教师课堂评价看板。',
+  }),
+  appResource('liu', 'scoreboard', {
+    title: 'AI 算法偏见 · 小组积分表',
+    desc: '记录课堂任务与答题积分，支持小组间实时对比，作为课堂激励与过程性评价工具。',
+  }),
+  {
+    id: 'liu-video',
+    teacher: 'liu',
+    kind: 'video',
+    group: 'video',
+    typeLabel: '课堂实录',
+    badge: 'B站',
+    meta: '40:16 · Bilibili',
+    title: '《摘掉AI的「有色眼镜」》课堂实录',
+    desc: '完整课堂实录（40 分 16 秒），视频托管于 Bilibili，可在线播放、切换清晰度与全屏观看。',
+    cover: 'previews/liu/video/cover.webp',
+    embed: 'https://player.bilibili.com/player.html?isOutside=true&aid=117738425031036&bvid=BV1THCuzwE6H&cid=44220679778&p=1&high_quality=1&danmaku=0',
+    external: 'https://www.bilibili.com/video/BV1THCuzwE6H/',
+    tags: ['课堂实录', 'Bilibili'],
+  },
   galleryResource('liu', {
     title: '美篇二维码',
     desc: '第一轮、第二轮试教与推广课的美篇记录，扫码回看课堂现场。',
+  }),
+]
+
+const REPORT_RESOURCES = [
+  reportResource('survey', {
+    title: '初中生生成式 AI 伦理素养现状调查',
+    desc: '基于 416 份有效问卷，从认知程度、使用行为、伦理认知与学校教育四个维度，呈现「基础认知达标、深度认知不足」的现状。',
+    tags: ['问卷分析', '416 份'],
+  }),
+  reportResource('literature', {
+    title: '生成式 AI 伦理素养培育研究（文献综述）',
+    desc: '围绕政策与素养框架、内涵与实施路径、课程融入与实践三条线索，梳理研究缺口，明确课题的实践定位。',
+    tags: ['文献综述', '研究框架'],
   }),
 ]
 
@@ -310,12 +366,7 @@ export const teachers = [
         '文生图让偏见被看见，Python 对比实验让偏见被验证，AI 互动问答让偏见被追问。学生最终要回答的不是「AI 有没有偏见」，而是「偏见从哪里来，我们能做什么」。',
       ],
     },
-    stats: [
-      { value: 35, unit: '页', label: '教学课件' },
-      { value: 5, unit: '份', label: '过程文档' },
-      { value: 1, unit: '份', label: '教学案例' },
-      { value: 3, unit: '张', label: '课堂记录' },
-    ],
+    stats: makeStats('liu', LIU_RESOURCES),
     resources: LIU_RESOURCES,
     cover: media.liu.ppt.cover,
     cardCover: media.liu.ppt.slides[2],
@@ -323,7 +374,9 @@ export const teachers = [
   },
 ]
 
-export const allResources = teachers.flatMap((t) => t.resources)
+export const allResources = [...teachers.flatMap((t) => t.resources), ...REPORT_RESOURCES]
+
+export const reports = REPORT_RESOURCES
 
 export function findTeacher(slug) {
   return teachers.find((t) => t.slug === slug)
@@ -333,11 +386,19 @@ export function findResource(id) {
   return allResources.find((r) => r.id === id)
 }
 
+const interactionCount = teachers.reduce(
+  (total, teacher) =>
+    total +
+    teacher.resources.filter((resource) => resource.kind === 'app').length +
+    (teacher.resources.find((resource) => resource.kind === 'gallery')?.images.length || 0),
+  0,
+)
+
 export const siteStats = [
   { value: '2', label: '个研究课例' },
   { value: String(teachers.reduce((sum, t) => sum + t.pptCount, 0)), label: '页教学课件' },
   { value: String(teachers.reduce((sum, t) => sum + t.resources.filter((r) => r.kind === 'doc').length, 0)), label: '份过程文档' },
-  { value: '7', label: '个互动与记录' },
+  { value: String(interactionCount), label: '个互动与记录' },
 ]
 
 export const resourceGroups = [
@@ -345,5 +406,6 @@ export const resourceGroups = [
   { key: 'courseware', label: '教学课件' },
   { key: 'docs', label: '过程文档' },
   { key: 'interactive', label: '互动应用' },
+  { key: 'video', label: '课堂实录' },
   { key: 'extras', label: '课堂记录' },
 ]

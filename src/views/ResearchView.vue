@@ -1,5 +1,5 @@
 <script setup>
-import { teachers, asset } from '../data/site'
+import { teachers, reports, asset } from '../data/site'
 import { research } from '../data/research'
 import AppIcon from '../components/AppIcon.vue'
 
@@ -10,6 +10,10 @@ const docCount = teachers.reduce(
 const recordCount = teachers.reduce(
   (total, teacher) =>
     total + (teacher.resources.find((resource) => resource.kind === 'gallery')?.images.length || 0),
+  0,
+)
+const appCount = teachers.reduce(
+  (total, teacher) => total + teacher.resources.filter((resource) => resource.kind === 'app').length,
   0,
 )
 const slideCount = teachers.reduce((total, teacher) => total + teacher.pptCount, 0)
@@ -70,6 +74,10 @@ function goSection(selector, event) {
               <div>
                 <dt>课堂记录</dt>
                 <dd><strong>{{ recordCount }}</strong><span>份</span></dd>
+              </div>
+              <div>
+                <dt>调研报告</dt>
+                <dd><strong>{{ reports.length }}</strong><span>份</span></dd>
               </div>
             </dl>
             <div class="r-file__keys">
@@ -170,10 +178,45 @@ function goSection(selector, event) {
       </div>
     </section>
 
+    <section id="reports" class="r-section r-section--soft">
+      <div class="wrap">
+        <div class="section-head" v-reveal>
+          <span class="section-head__no">05 / 调研报告</span>
+          <h2>先把问题<br />看清楚</h2>
+          <p>一项现状调查、一份文献综述，构成本课题的起点：既看学生现在在哪里，也看研究已经走到哪里。</p>
+        </div>
+
+        <div class="r-report-list">
+          <RouterLink
+            v-for="report in reports"
+            :key="report.id"
+            :to="`/preview/${report.id}`"
+            class="r-report-row"
+            v-reveal
+          >
+            <span class="r-report-row__type">REPORT</span>
+            <div class="r-report-row__main">
+              <h3>{{ report.title }}</h3>
+              <p>{{ report.desc }}</p>
+            </div>
+            <span class="r-report-row__more">
+              在线阅读
+              <AppIcon name="arrow-up-right" :size="14" />
+            </span>
+          </RouterLink>
+        </div>
+
+        <RouterLink to="/reports" class="r-reports__link">
+          进入调研报告页面
+          <AppIcon name="arrow-right" :size="15" />
+        </RouterLink>
+      </div>
+    </section>
+
     <section id="cases" class="r-section">
       <div class="wrap">
         <div class="section-head" v-reveal>
-          <span class="section-head__no">05 / 研究课例</span>
+          <span class="section-head__no">06 / 研究课例</span>
           <h2>两节课，<br />两种看见 AI 的方式</h2>
           <p>一节从「AI 会出错」出发，一节走向「AI 有偏见」。两个课例共享同一种课堂姿态：不急着把 AI 当作答案。</p>
         </div>
@@ -223,7 +266,7 @@ function goSection(selector, event) {
     <section class="r-section r-section--soft">
       <div class="wrap">
         <div class="section-head" v-reveal>
-          <span class="section-head__no">06 / 阶段成果</span>
+          <span class="section-head__no">07 / 阶段成果</span>
           <h2>正在形成的，<br />一份实践答案</h2>
           <p>阶段成果以课例与过程性资料为主，呈现研究如何从两节课，逐步沉淀为可迁移的课堂路径。</p>
         </div>
@@ -243,7 +286,7 @@ function goSection(selector, event) {
           </div>
           <div>
             <dt>互动与记录</dt>
-            <dd>7<em>个</em></dd>
+            <dd>{{ appCount + recordCount }}<em>个</em></dd>
           </div>
         </dl>
 
@@ -891,6 +934,71 @@ function goSection(selector, event) {
   font-weight: 600;
 }
 
+/* Reports -------------------------------------------------------- */
+.r-report-list {
+  border-top: 1px solid var(--line);
+}
+
+.r-report-row {
+  display: grid;
+  grid-template-columns: 90px minmax(0, 1fr) auto;
+  gap: 26px;
+  align-items: start;
+  padding: 24px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.r-report-row__type {
+  font-family: var(--mono);
+  font-size: 9.5px;
+  letter-spacing: 0.16em;
+  color: var(--green-2);
+  padding-top: 5px;
+}
+
+.r-report-row__main h3 {
+  font-family: var(--serif);
+  font-size: 23px;
+  line-height: 1.4;
+  font-weight: 600;
+  margin-bottom: 8px;
+  transition: color 0.2s ease;
+}
+
+.r-report-row:hover .r-report-row__main h3 {
+  color: var(--green-2);
+}
+
+.r-report-row__main p {
+  max-width: 760px;
+  font-size: 12.5px;
+  line-height: 1.85;
+  color: var(--muted);
+}
+
+.r-report-row__more {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding-top: 3px;
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--green-2);
+  white-space: nowrap;
+}
+
+.r-reports__link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 24px;
+  padding-bottom: 4px;
+  border-bottom: 1px solid var(--green-2);
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--green-2);
+}
+
 /* Outcomes ------------------------------------------------------- */
 .r-outcome-stats {
   display: grid;
@@ -1034,6 +1142,19 @@ function goSection(selector, event) {
   }
   .r-quote p {
     font-size: 20px;
+  }
+  .r-report-row {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+  .r-report-row__type {
+    padding-top: 0;
+  }
+  .r-report-row__main h3 {
+    font-size: 21px;
+  }
+  .r-report-row__more {
+    padding-top: 4px;
   }
   .r-case__body {
     padding: 20px 20px 18px;

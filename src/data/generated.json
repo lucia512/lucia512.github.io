@@ -245,7 +245,7 @@
       },
       "discussion": {
         "preview": "previews/liu/docs/discussion/index.html",
-        "size": 324003,
+        "size": 96324,
         "images": 1,
         "paragraphs": 2,
         "tables": 1
@@ -256,6 +256,27 @@
         "images": 5,
         "paragraphs": 3,
         "tables": 1
+      }
+    },
+    "apps": {
+      "items": {
+        "eval-teacher": {
+          "preview": "apps/liu-eval-teacher.html",
+          "size": 14418
+        },
+        "eval-student": {
+          "preview": "apps/liu-eval-student.html",
+          "size": 17788
+        },
+        "scoreboard": {
+          "preview": "apps/liu-scoreboard.html",
+          "size": 20698
+        }
+      },
+      "covers": {
+        "eval-teacher": "apps/eval-teacher.webp",
+        "eval-student": "apps/eval-student.webp",
+        "scoreboard": "apps/scoreboard.webp"
       }
     },
     "qr": [
@@ -278,5 +299,23 @@
         "height": 136
       }
     ]
+  },
+  "reports": {
+    "docs": {
+      "survey": {
+        "preview": "previews/reports/docs/survey/index.html",
+        "size": 346981,
+        "images": 6,
+        "paragraphs": 70,
+        "tables": 1
+      },
+      "literature": {
+        "preview": "previews/reports/docs/literature/index.html",
+        "size": 488786,
+        "images": 3,
+        "paragraphs": 65,
+        "tables": 3
+      }
+    }
   }
 }

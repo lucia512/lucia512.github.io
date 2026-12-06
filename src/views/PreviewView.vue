@@ -3,6 +3,7 @@ import { computed, ref } from 'vue'
 import { findResource, findTeacher, asset } from '../data/site'
 import AppIcon from '../components/AppIcon.vue'
 import SlideViewer from '../components/SlideViewer.vue'
+import VideoViewer from '../components/VideoViewer.vue'
 import FrameViewer from '../components/FrameViewer.vue'
 import GalleryViewer from '../components/GalleryViewer.vue'
 
@@ -12,6 +13,10 @@ const props = defineProps({
 
 const resource = computed(() => findResource(props.id))
 const teacher = computed(() => (resource.value ? findTeacher(resource.value.teacher) : null))
+const isReport = computed(() => resource.value?.teacher === 'reports')
+const backTo = computed(() => (isReport.value ? '/reports' : `/teacher/${teacher.value?.slug}`))
+const backLabel = computed(() => (isReport.value ? '返回调研报告' : `返回 ${teacher.value?.name}`))
+const contextLabel = computed(() => (isReport.value ? '课题资料' : teacher.value?.name || ''))
 const viewer = ref(null)
 
 function toggleFullscreen() {
@@ -24,17 +29,13 @@ const kind = computed(() => resource.value?.kind)
 <template>
   <div v-if="resource" class="viewer" :class="`viewer--${kind}`">
     <header class="vbar">
-      <RouterLink
-        :to="`/teacher/${teacher.slug}`"
-        class="vbar__back"
-        :aria-label="`返回 ${teacher.name} 的教师主页`"
-      >
+      <RouterLink :to="backTo" class="vbar__back" :aria-label="backLabel">
         <AppIcon name="arrow-left" :size="16" />
-        <span class="vbar__back-text">返回 {{ teacher.name }}</span>
+        <span class="vbar__back-text">{{ backLabel }}</span>
       </RouterLink>
 
       <div class="vbar__title">
-        <span class="vbar__kicker">{{ teacher.name }} · {{ resource.typeLabel }}</span>
+        <span class="vbar__kicker">{{ contextLabel }} · {{ resource.typeLabel }}</span>
         <strong>{{ resource.title }}</strong>
       </div>
 
@@ -60,6 +61,17 @@ const kind = computed(() => resource.value?.kind)
           <AppIcon name="link" :size="15" />
           <span>新窗口</span>
         </a>
+        <a
+          v-if="kind === 'video'"
+          class="vbar__btn"
+          :href="resource.external"
+          target="_blank"
+          rel="noopener"
+          aria-label="在 Bilibili 打开课堂实录"
+        >
+          <AppIcon name="link" :size="15" />
+          <span>Bilibili</span>
+        </a>
       </div>
     </header>
 
@@ -70,6 +82,13 @@ const kind = computed(() => resource.value?.kind)
         :slides="resource.slides"
         :thumbs="resource.thumbs"
         :title="resource.title"
+      />
+      <VideoViewer
+        v-else-if="kind === 'video'"
+        :src="resource.embed"
+        :poster="resource.cover"
+        :title="resource.title"
+        :external="resource.external"
       />
       <FrameViewer
         v-else-if="kind === 'doc' || kind === 'app'"
@@ -208,6 +227,10 @@ const kind = computed(() => resource.value?.kind)
 
 .viewer--app {
   background: #f5f5f7;
+}
+
+.viewer--video {
+  background: #080b0a;
 }
 
 .viewer--gallery {

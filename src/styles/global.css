@@ -285,6 +285,14 @@ section[id] {
   transition: transform 0.35s ease, box-shadow 0.35s ease, border-color 0.35s ease;
 }
 
+.res-card--wide {
+  grid-column: span 2;
+}
+
+.res-card--wide .res-cover {
+  aspect-ratio: 21 / 9;
+}
+
 .res-card:hover {
   transform: translateY(-6px);
   border-color: var(--card-accent, var(--gold));
@@ -307,6 +315,32 @@ section[id] {
 
 .res-card:hover .res-cover__img {
   transform: scale(1.045);
+}
+
+.res-play {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  width: 54px;
+  height: 54px;
+  padding-left: 3px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.55);
+  background: rgba(12, 10, 7, 0.55);
+  color: #fff;
+  backdrop-filter: blur(6px);
+  transition: background 0.25s ease, transform 0.25s ease;
+}
+
+.res-card:hover .res-play {
+  background: var(--gold);
+  border-color: var(--gold);
+  color: var(--ink);
+  transform: translate(-50%, -50%) scale(1.08);
 }
 
 .res-badge {
@@ -596,6 +630,12 @@ section[id] {
   }
   .res-grid {
     grid-template-columns: 1fr;
+  }
+  .res-card--wide {
+    grid-column: span 1;
+  }
+  .res-card--wide .res-cover {
+    aspect-ratio: 16 / 10;
   }
   .section-head h2 {
     font-size: 30px;

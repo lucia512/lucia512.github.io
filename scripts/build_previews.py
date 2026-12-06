@@ -10,7 +10,6 @@ public/previews/<teacher>/ppt/cover.webp      16:9 cover
 public/previews/<teacher>/docs/<doc>/...      HTML edition of a .docx
 public/previews/<teacher>/qr/...              QR images
 public/apps/...                               interactive HTML apps (copied)
-public/files/...                              downloadable .docx originals
 src/data/generated.json                       asset manifest consumed by Vue
 """
 
@@ -215,13 +214,8 @@ def build_docx(item: dict) -> dict:
     if out.exists():
         shutil.rmtree(out)
     info = docx2html.convert(item["src"], out)
-    download_dir = PUBLIC / "files" / teacher
-    download_dir.mkdir(parents=True, exist_ok=True)
-    download_name = f"{slug}.docx"
-    shutil.copyfile(item["src"], download_dir / download_name)
     return {
         "preview": f"previews/{teacher}/docs/{slug}/index.html",
-        "download": f"files/{teacher}/{download_name}",
         "size": item["src"].stat().st_size,
         **info,
     }
@@ -273,7 +267,7 @@ def main() -> None:
     parser.add_argument("--skip-ppt", action="store_true", help="reuse slide images from generated.json")
     args = parser.parse_args()
 
-    for folder in (PREVIEWS, PUBLIC / "apps", PUBLIC / "files"):
+    for folder in (PREVIEWS, PUBLIC / "apps"):
         folder.mkdir(parents=True, exist_ok=True)
 
     previous: dict[str, dict] = {}

@@ -50,16 +50,6 @@ const kind = computed(() => resource.value?.kind)
           <span>全屏</span>
         </button>
         <a
-          v-if="resource.download"
-          class="vbar__btn"
-          :href="asset(resource.download)"
-          :download="`${teacher.name}-${resource.title}.docx`"
-          aria-label="下载 DOCX 原文件"
-        >
-          <AppIcon name="download" :size="15" />
-          <span>下载 DOCX</span>
-        </a>
-        <a
           v-if="kind === 'doc' || kind === 'app'"
           class="vbar__btn"
           :href="asset(resource.preview)"
@@ -210,6 +200,14 @@ const kind = computed(() => resource.value?.kind)
   flex: 1;
   min-height: 0;
   position: relative;
+}
+
+.viewer--doc {
+  background: #fffdf8;
+}
+
+.viewer--app {
+  background: #f5f5f7;
 }
 
 .viewer--gallery {

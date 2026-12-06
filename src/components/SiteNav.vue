@@ -19,7 +19,7 @@ onUnmounted(() => window.removeEventListener('scroll', onScroll))
 <template>
   <header class="nav" :class="{ 'is-scrolled': scrolled }">
     <div class="wrap nav__inner">
-      <RouterLink to="/" class="brand" aria-label="明辨 AI 素养课堂 · 返回首页">
+      <RouterLink to="/" class="brand" aria-label="明辨 · 生成式 AI 伦理素养培育实践研究 · 返回首页">
         <svg class="brand__mark" viewBox="0 0 40 40" fill="none" aria-hidden="true">
           <circle cx="15" cy="20" r="10.5" stroke="currentColor" stroke-width="1.6" />
           <circle cx="25" cy="20" r="10.5" stroke="currentColor" stroke-width="1.6" opacity=".55" />
@@ -27,12 +27,13 @@ onUnmounted(() => window.removeEventListener('scroll', onScroll))
         </svg>
         <span class="brand__text">
           <strong>明辨</strong>
-          <em>AI 素养课堂</em>
+          <em>AI 伦理素养 · 实践研究</em>
         </span>
       </RouterLink>
 
       <nav class="nav__links" aria-label="主导航">
-        <RouterLink to="/" class="nav__link" exact-active-class="is-active">首页</RouterLink>
+        <RouterLink to="/" class="nav__link nav__link--home" exact-active-class="is-active">首页</RouterLink>
+        <RouterLink to="/research" class="nav__link" active-class="is-active">研究概况</RouterLink>
         <RouterLink
           v-for="teacher in teachers"
           :key="teacher.slug"
@@ -46,7 +47,7 @@ onUnmounted(() => window.removeEventListener('scroll', onScroll))
 
       <div class="nav__meta">
         <span class="nav__dot" aria-hidden="true"></span>
-        2026 · 教学成果展
+        2026 · 课题实践
       </div>
     </div>
   </header>
@@ -185,6 +186,12 @@ onUnmounted(() => window.removeEventListener('scroll', onScroll))
   }
 }
 
+@media (max-width: 700px) {
+  .nav__link--home {
+    display: none;
+  }
+}
+
 @media (max-width: 480px) {
   .brand__mark {
     width: 28px;
@@ -194,8 +201,8 @@ onUnmounted(() => window.removeEventListener('scroll', onScroll))
     font-size: 17px;
   }
   .nav__link {
-    font-size: 12.5px;
-    padding: 7px 9px;
+    font-size: 12px;
+    padding: 7px 7px;
   }
 }
 </style>

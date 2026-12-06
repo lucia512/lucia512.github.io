@@ -53,12 +53,11 @@ function docResource(teacher, slug, extra) {
     teacher,
     kind: 'doc',
     group: 'docs',
-    typeLabel: '教学文档',
+    typeLabel: '过程文档',
     badge: 'DOCX',
     meta: `DOCX · ${formatSize(doc.size)}`,
     preview: doc.preview,
-    download: doc.download,
-    tags: ['Word', '可下载'],
+    tags: ['Word', '仅在线预览'],
     ...extra,
   }
 }
@@ -178,9 +177,9 @@ function makeStats(teacher, resources) {
   const qr = resources.find((r) => r.kind === 'gallery')?.images.length || 0
   return [
     { value: ppt.count, unit: '页', label: '教学课件' },
-    { value: docs, unit: '份', label: '教学文档' },
+    { value: docs, unit: '份', label: '过程文档' },
     { value: apps, unit: '个', label: '互动应用' },
-    { value: qr, unit: '张', label: '美篇二维码' },
+    { value: qr, unit: '张', label: '课堂记录' },
   ]
 }
 
@@ -194,6 +193,11 @@ export const teachers = [
     subject: '信息科技',
     grade: '四年级',
     role: '执教教师',
+    caseLabel: '课例一',
+    researchFocus: 'AI 幻觉 · 信息核验',
+    researchQuestion: '生成式 AI 的「幻觉」，能否被四年级学生看见、验证并解释？',
+    researchNote:
+      '课例一把生成式 AI 的事实性错误拆成图像、文本、计算三类可观察证据：学生先找茬，再查证，最后动手验算，完整经历「先质疑、再核验、后使用」的判断过程，让抽象的 AI 伦理变成可操作、可讨论的课堂经验。',
     accent: '#A9711F',
     accentInk: '#6E4410',
     soft: '#F6E9D4',
@@ -255,6 +259,11 @@ export const teachers = [
     subject: '人工智能通识',
     grade: '九年级',
     role: '执教教师',
+    caseLabel: '课例二',
+    researchFocus: '算法偏见 · 数据公平',
+    researchQuestion: '抽象的「算法偏见」，如何变成学生可观察、可验证的课堂经验？',
+    researchNote:
+      '课例二用文生图呈现偏见、用 Python 对比实验验证偏见、用 AI 互动问答解释偏见。学生从「同一段代码、只改训练数据，结果却变了」的证据出发，把偏见从技术问题还原为数据与人的选择。',
     accent: '#2F6153',
     accentInk: '#1D4037',
     soft: '#E4EFE7',
@@ -303,9 +312,9 @@ export const teachers = [
     },
     stats: [
       { value: 35, unit: '页', label: '教学课件' },
-      { value: 5, unit: '份', label: '教学文档' },
+      { value: 5, unit: '份', label: '过程文档' },
       { value: 1, unit: '份', label: '教学案例' },
-      { value: 3, unit: '张', label: '美篇二维码' },
+      { value: 3, unit: '张', label: '课堂记录' },
     ],
     resources: LIU_RESOURCES,
     cover: media.liu.ppt.cover,
@@ -325,16 +334,16 @@ export function findResource(id) {
 }
 
 export const siteStats = [
-  { value: '2', label: '位执教教师' },
+  { value: '2', label: '个研究课例' },
   { value: String(teachers.reduce((sum, t) => sum + t.pptCount, 0)), label: '页教学课件' },
-  { value: String(teachers.reduce((sum, t) => sum + t.resources.filter((r) => r.kind === 'doc').length, 0)), label: '份教学文档' },
-  { value: '7', label: '个互动与拓展' },
+  { value: String(teachers.reduce((sum, t) => sum + t.resources.filter((r) => r.kind === 'doc').length, 0)), label: '份过程文档' },
+  { value: '7', label: '个互动与记录' },
 ]
 
 export const resourceGroups = [
   { key: 'all', label: '全部资源' },
   { key: 'courseware', label: '教学课件' },
-  { key: 'docs', label: '教学文档' },
+  { key: 'docs', label: '过程文档' },
   { key: 'interactive', label: '互动应用' },
-  { key: 'extras', label: '美篇二维码' },
+  { key: 'extras', label: '课堂记录' },
 ]

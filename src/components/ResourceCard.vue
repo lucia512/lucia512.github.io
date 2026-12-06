@@ -35,7 +35,7 @@ const ghost = computed(() => (props.resource.title || '文').slice(0, 1))
           <span class="res-doc__kicker">TEACHING DOCUMENT</span>
           <strong class="res-doc__title">{{ resource.title }}</strong>
           <span class="res-doc__rule"></span>
-          <span class="res-doc__hint">网页全文阅读 · 支持下载</span>
+          <span class="res-doc__hint">网页全文阅读 · 仅在线预览</span>
         </div>
       </template>
 

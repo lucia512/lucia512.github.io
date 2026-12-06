@@ -76,7 +76,6 @@
     "docs": {
       "design": {
         "preview": "previews/yang/docs/design/index.html",
-        "download": "files/yang/design.docx",
         "size": 27810,
         "images": 0,
         "paragraphs": 3,
@@ -84,7 +83,6 @@
       },
       "task": {
         "preview": "previews/yang/docs/task/index.html",
-        "download": "files/yang/task.docx",
         "size": 22536,
         "images": 0,
         "paragraphs": 2,
@@ -92,7 +90,6 @@
       },
       "reflection": {
         "preview": "previews/yang/docs/reflection/index.html",
-        "download": "files/yang/reflection.docx",
         "size": 21813,
         "images": 0,
         "paragraphs": 27,
@@ -100,7 +97,6 @@
       },
       "discussion": {
         "preview": "previews/yang/docs/discussion/index.html",
-        "download": "files/yang/discussion.docx",
         "size": 142235,
         "images": 1,
         "paragraphs": 2,
@@ -108,7 +104,6 @@
       },
       "homework": {
         "preview": "previews/yang/docs/homework/index.html",
-        "download": "files/yang/homework.docx",
         "size": 19811,
         "images": 0,
         "paragraphs": 3,
@@ -229,7 +224,6 @@
     "docs": {
       "design": {
         "preview": "previews/liu/docs/design/index.html",
-        "download": "files/liu/design.docx",
         "size": 27734,
         "images": 0,
         "paragraphs": 3,
@@ -237,7 +231,6 @@
       },
       "worksheet": {
         "preview": "previews/liu/docs/worksheet/index.html",
-        "download": "files/liu/worksheet.docx",
         "size": 272571,
         "images": 6,
         "paragraphs": 40,
@@ -245,7 +238,6 @@
       },
       "reflection": {
         "preview": "previews/liu/docs/reflection/index.html",
-        "download": "files/liu/reflection.docx",
         "size": 15076,
         "images": 0,
         "paragraphs": 10,
@@ -253,7 +245,6 @@
       },
       "discussion": {
         "preview": "previews/liu/docs/discussion/index.html",
-        "download": "files/liu/discussion.docx",
         "size": 324003,
         "images": 1,
         "paragraphs": 2,
@@ -261,7 +252,6 @@
       },
       "case": {
         "preview": "previews/liu/docs/case/index.html",
-        "download": "files/liu/case.docx",
         "size": 1637650,
         "images": 5,
         "paragraphs": 3,

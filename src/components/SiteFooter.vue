@@ -1,5 +1,6 @@
 <script setup>
 import { teachers } from '../data/site'
+import { research } from '../data/research'
 import AppIcon from './AppIcon.vue'
 
 function scrollToTop() {
@@ -11,31 +12,30 @@ function scrollToTop() {
   <footer class="footer" id="about">
     <div class="wrap footer__top">
       <div class="footer__brand">
-        <span class="eyebrow eyebrow--light">关于这组课</span>
-        <h2>两节课，<br />两种看见 AI 的方式。</h2>
+        <span class="eyebrow eyebrow--light">关于本课题</span>
+        <h2>让 AI 伦理，<br />长在课堂里。</h2>
         <p>
-          「明辨」是一份 AI 素养课堂教学成果展示。我们把两位教师的课件、教学设计、反思、互动工具与课堂记录整理成可在线浏览的页面，供教学交流与研讨使用。
+          「{{ research.title }}」以两节研究课为载体，记录从设计、试教到反思的实践过程。这里呈现课例、过程性资料与阶段成果，供教学交流与课题研讨使用。
         </p>
       </div>
       <div class="footer__links">
         <div class="footer__col">
-          <span class="footer__label">执教教师</span>
-          <RouterLink v-for="teacher in teachers" :key="teacher.slug" :to="`/teacher/${teacher.slug}`">
-            {{ teacher.name }}
-            <span>{{ teacher.course.short }}</span>
-          </RouterLink>
+          <span class="footer__label">课题页面</span>
+          <RouterLink to="/research">研究概况<span>背景 · 问题 · 设计</span></RouterLink>
+          <RouterLink to="/">首页<span>课题展示</span></RouterLink>
         </div>
         <div class="footer__col">
-          <span class="footer__label">快速入口</span>
-          <RouterLink to="/">首页<span>教学成果展</span></RouterLink>
-          <RouterLink to="/teacher/yang#resources">杨来颜 · 资源<span>课件与文档</span></RouterLink>
-          <RouterLink to="/teacher/liu#resources">刘芳 · 资源<span>课件与文档</span></RouterLink>
+          <span class="footer__label">研究课例</span>
+          <RouterLink v-for="teacher in teachers" :key="teacher.slug" :to="`/teacher/${teacher.slug}`">
+            {{ teacher.caseLabel }} · {{ teacher.name }}
+            <span>{{ teacher.course.short }}</span>
+          </RouterLink>
         </div>
       </div>
     </div>
 
     <div class="wrap footer__bottom">
-      <span>© 2026 明辨 · AI 素养课堂</span>
+      <span>© 2026 明辨 · 生成式 AI 伦理素养培育实践研究</span>
       <span class="footer__note">课件、文档与课堂影像版权归执教教师所有，仅用于教学交流。</span>
       <a href="#" class="footer__top-link" @click.prevent="scrollToTop">
         回到顶部 <AppIcon name="arrow-up-right" :size="14" />

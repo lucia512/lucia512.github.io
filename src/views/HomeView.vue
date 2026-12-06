@@ -1,8 +1,19 @@
 <script setup>
 import { teachers, siteStats, asset } from '../data/site'
+import { research } from '../data/research'
 import AppIcon from '../components/AppIcon.vue'
 
-const tickerItems = ['AI 幻觉', '信息核验', '算法偏见', '数据公平', 'AI 伦理', '课堂实验', '理性用 AI']
+const tickerItems = ['生成式 AI', 'AI 幻觉', '信息核验', '算法偏见', '数据公平', 'AI 伦理', '课例研究', '负责任使用']
+
+const docCount = teachers.reduce(
+  (total, teacher) => total + teacher.resources.filter((resource) => resource.kind === 'doc').length,
+  0,
+)
+const recordCount = teachers.reduce(
+  (total, teacher) =>
+    total + (teacher.resources.find((resource) => resource.kind === 'gallery')?.images.length || 0),
+  0,
+)
 
 function goCourses(event) {
   event.preventDefault()
@@ -11,19 +22,19 @@ function goCourses(event) {
 
 const thread = [
   {
-    title: '看见局限',
+    title: '辨识 · 看见局限',
     text: 'AI 会望文生义、会编造、会算错。先用找茬、查证、验算，把「AI 也会错」变成学生的亲身经验。',
-    who: '杨来颜 · 慧眼辨真假',
+    who: '课例一 · 杨来颜',
   },
   {
-    title: '追问公平',
+    title: '解释 · 追问公平',
     text: 'AI 的判断来自数据。用文生图与对比实验，看见偏见如何被数据塑造，又如何被人的选择放大。',
-    who: '刘芳 · 摘掉AI的「有色眼镜」',
+    who: '课例二 · 刘芳',
   },
   {
-    title: '学会负责',
+    title: '行动 · 学会负责',
     text: '从「会用」到「会用对」：保留质疑、核验证据、理解他人，做负责任的 AI 使用者。',
-    who: '两节课的共同落点',
+    who: '研究落点',
   },
 ]
 </script>
@@ -33,23 +44,23 @@ const thread = [
     <section class="hero">
       <div class="wrap hero__grid">
         <div class="hero__copy">
-          <p class="eyebrow" v-reveal>信息科技 · 人工智能通识 · 教学成果展</p>
+          <p class="eyebrow" v-reveal>中小学信息科技 · 生成式 AI 伦理素养培育 · 实践研究</p>
           <h1 v-reveal="{ delay: 60 }">
-            <span class="hero__line">教孩子</span>
-            <span class="hero__line">看懂 <em>AI</em></span>
+            <span class="hero__line">让 <em>AI</em> 伦理</span>
+            <span class="hero__line">长在课堂里</span>
           </h1>
           <p class="hero__lede" v-reveal="{ delay: 120 }">
-            两节 AI 素养课，从识别「AI 幻觉」到理解「算法偏见」。课件、教学设计、课堂反思与互动工具，全部整理在这里，可在线翻阅。
+            「{{ research.title }}」以两节研究课为支点，把 AI 幻觉、算法偏见等抽象议题，变成学生可观察、可验证、可反思的课堂实践。
           </p>
           <div class="hero__actions" v-reveal="{ delay: 180 }">
-            <a href="#courses" class="btn" @click="goCourses">
-              进入两节课堂
-              <AppIcon name="arrow-down" :size="16" />
-            </a>
-            <RouterLink to="/teacher/yang" class="btn btn--ghost">
-              认识执教教师
+            <RouterLink to="/research" class="btn">
+              查看研究概况
               <AppIcon name="arrow-right" :size="16" />
             </RouterLink>
+            <a href="#courses" class="btn btn--ghost" @click="goCourses">
+              进入研究课例
+              <AppIcon name="arrow-down" :size="16" />
+            </a>
           </div>
           <ul class="hero__stats" v-reveal="{ delay: 240 }">
             <li v-for="stat in siteStats" :key="stat.label">
@@ -64,13 +75,13 @@ const thread = [
             <RouterLink
               :to="`/teacher/${teachers[0].slug}`"
               class="stack__card stack__card--a"
-              :aria-label="`进入 ${teachers[0].name} 的课堂`"
+              :aria-label="`进入课例一：${teachers[0].name} 的课堂`"
             >
               <img :src="asset(teachers[0].cardCover)" :alt="teachers[0].course.title" />
               <div class="stack__caption">
                 <span class="stack__no">01</span>
                 <div>
-                  <strong>{{ teachers[0].name }}</strong>
+                  <strong>课例一 · {{ teachers[0].name }}</strong>
                   <span>{{ teachers[0].course.short }}</span>
                 </div>
               </div>
@@ -79,13 +90,13 @@ const thread = [
             <RouterLink
               :to="`/teacher/${teachers[1].slug}`"
               class="stack__card stack__card--b"
-              :aria-label="`进入 ${teachers[1].name} 的课堂`"
+              :aria-label="`进入课例二：${teachers[1].name} 的课堂`"
             >
               <img :src="asset(teachers[1].cardCover)" :alt="teachers[1].course.title" />
               <div class="stack__caption">
                 <span class="stack__no">02</span>
                 <div>
-                  <strong>{{ teachers[1].name }}</strong>
+                  <strong>课例二 · {{ teachers[1].name }}</strong>
                   <span>{{ teachers[1].course.short }}</span>
                 </div>
               </div>
@@ -96,7 +107,7 @@ const thread = [
             <span class="float-chip float-chip--3">算法偏见</span>
 
             <div class="stamp">
-              <span>两节课</span>
+              <span>两个课例</span>
               <span>一条主线</span>
             </div>
           </div>
@@ -118,10 +129,10 @@ const thread = [
     <section id="courses" class="courses">
       <div class="wrap">
         <div class="section-head" v-reveal>
-          <span class="section-head__no">01 / 课堂入口</span>
-          <h2>选择一位老师<br />走进她的课堂</h2>
+          <span class="section-head__no">01 / 研究课例</span>
+          <h2>两节研究课<br />回答同一个问题</h2>
           <p>
-            两位教师、两节课。一节从「AI 会出错」出发，一节走向「AI 有偏见」。所有原始课件与文档都已转换为网页，可直接在线阅读。
+            一节从「AI 会出错」出发，一节走向「AI 有偏见」。两个课例分别回应课题的研究问题，也共同指向「看懂 AI、负责使用」的伦理素养。
           </p>
         </div>
 
@@ -141,7 +152,7 @@ const thread = [
             <div class="course-card__media">
               <img :src="asset(teacher.cardCover)" :alt="teacher.course.title" loading="lazy" />
               <span class="course-card__index">{{ teacher.index }}</span>
-              <span class="course-card__meta">{{ teacher.grade }} · {{ teacher.subject }}</span>
+              <span class="course-card__meta">{{ teacher.caseLabel }} · {{ teacher.grade }}</span>
             </div>
             <div class="course-card__body">
               <div class="course-card__who">
@@ -152,12 +163,13 @@ const thread = [
                 </div>
               </div>
               <h3>{{ teacher.course.title }}</h3>
-              <p>{{ teacher.course.description }}</p>
+              <p class="course-card__focus">研究聚焦 · {{ teacher.researchFocus }}</p>
+              <p class="course-card__desc">{{ teacher.course.description }}</p>
               <div class="course-card__tags">
                 <span v-for="tag in teacher.focus" :key="tag">{{ tag }}</span>
               </div>
               <div class="course-card__go">
-                <span>走进 {{ teacher.name }} 的课堂</span>
+                <span>进入{{ teacher.caseLabel }} · {{ teacher.name }}的课堂</span>
                 <span class="course-card__arrow">
                   <AppIcon name="arrow-right" :size="17" />
                 </span>
@@ -172,13 +184,13 @@ const thread = [
       <span class="thread__mark" aria-hidden="true">辨</span>
       <div class="wrap thread__grid">
         <div class="thread__intro" v-reveal>
-          <p class="eyebrow eyebrow--light">02 / 课程主线</p>
+          <p class="eyebrow eyebrow--light">02 / 研究路径</p>
           <h2>先看见局限，<br />再追问公平。</h2>
           <p>
-            两节课并不是孤立的两个知识点。它们共享同一种课堂姿态：不急着把 AI 当作答案，而是先让学生拥有判断的工具。
+            课题以两节课例为支点，形成「辨识—解释—行动」的课堂路径：先让学生看见 AI 会出错，再理解偏见如何被数据塑造，最后把判断权交还给学生。
           </p>
-          <RouterLink to="/teacher/liu" class="thread__link">
-            看看第二节如何追问
+          <RouterLink to="/research" class="thread__link">
+            查看完整研究设计
             <AppIcon name="arrow-right" :size="15" />
           </RouterLink>
         </div>
@@ -194,15 +206,52 @@ const thread = [
     </section>
 
     <section class="voices">
-      <div class="wrap voices__grid">
-        <figure v-for="teacher in teachers" :key="teacher.slug" class="voice" v-reveal>
-          <span class="voice__mark" aria-hidden="true">“</span>
-          <blockquote>{{ teacher.quote }}</blockquote>
-          <figcaption>
-            <span class="voice__name">{{ teacher.name }}</span>
-            <span class="voice__from">{{ teacher.school }} · {{ teacher.quoteSource }}</span>
-          </figcaption>
-        </figure>
+      <div class="wrap">
+        <div class="section-head" v-reveal>
+          <span class="section-head__no">03 / 研究者的声音</span>
+          <h2>课堂，是研究发生的地方</h2>
+          <p>两位执教教师的教学反思摘录。研究不止于设计，也发生在每一次课堂之后。</p>
+        </div>
+        <div class="voices__grid">
+          <figure v-for="teacher in teachers" :key="teacher.slug" class="voice" v-reveal>
+            <span class="voice__mark" aria-hidden="true">“</span>
+            <blockquote>{{ teacher.quote }}</blockquote>
+            <figcaption>
+              <span class="voice__name">{{ teacher.name }}</span>
+              <span class="voice__from">{{ teacher.school }} · {{ teacher.quoteSource }}</span>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="dossier">
+      <div class="wrap dossier__inner">
+        <div class="dossier__copy" v-reveal>
+          <p class="eyebrow">04 / 课题档案</p>
+          <h2>从两节课例，<br />到一条可迁移的课堂路径。</h2>
+          <p>
+            课题以课例研究的方式，记录设计、试教、研讨与修订的完整过程。这里呈现的不是结论，而是一段正在发生的课堂实践。
+          </p>
+          <RouterLink to="/research" class="dossier__link">
+            查看研究概况
+            <AppIcon name="arrow-up-right" :size="15" />
+          </RouterLink>
+        </div>
+        <dl class="dossier__facts" v-reveal="{ delay: 100 }">
+          <div>
+            <dt>研究课例</dt>
+            <dd>2<em>节</em></dd>
+          </div>
+          <div>
+            <dt>过程文档</dt>
+            <dd>{{ docCount }}<em>份</em></dd>
+          </div>
+          <div>
+            <dt>课堂记录</dt>
+            <dd>{{ recordCount }}<em>份</em></dd>
+          </div>
+        </dl>
       </div>
     </section>
   </div>
@@ -501,7 +550,7 @@ const thread = [
   display: inline-flex;
   align-items: center;
   gap: 30px;
-  padding: 14px 30px 14px 0;
+  padding: 14px 30px 14px 30px;
   font-family: var(--serif);
   font-size: 14px;
   letter-spacing: 0.12em;
@@ -648,7 +697,14 @@ const thread = [
   letter-spacing: -0.01em;
 }
 
-.course-card__body > p {
+.course-card__focus {
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  color: var(--accent-ink);
+}
+
+.course-card__desc {
   display: -webkit-box;
   -webkit-line-clamp: 3;
   -webkit-box-orient: vertical;
@@ -870,6 +926,107 @@ const thread = [
   color: var(--muted);
 }
 
+/* Dossier -------------------------------------------------------- */
+.dossier {
+  padding: 0 0 96px;
+}
+
+.dossier__inner {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: 60px;
+  align-items: center;
+  padding: 46px 48px;
+  border-radius: 24px;
+  border: 1px solid var(--line);
+  background:
+    radial-gradient(circle at 88% 12%, rgba(176, 124, 47, 0.14), transparent 38%),
+    linear-gradient(120deg, #f0e4cd, #fbf5e9 64%);
+  overflow: hidden;
+}
+
+.dossier__inner::after {
+  content: "研";
+  position: absolute;
+  right: -10px;
+  bottom: -54px;
+  font-family: var(--serif);
+  font-size: 210px;
+  line-height: 1;
+  color: rgba(120, 86, 30, 0.06);
+  pointer-events: none;
+}
+
+.dossier__copy {
+  position: relative;
+  z-index: 1;
+}
+
+.dossier__copy h2 {
+  font-family: var(--serif);
+  font-size: clamp(28px, 3vw, 40px);
+  line-height: 1.32;
+  margin: 16px 0 14px;
+  letter-spacing: -0.01em;
+}
+
+.dossier__copy > p {
+  max-width: 520px;
+  font-size: 13px;
+  line-height: 1.9;
+  color: var(--muted);
+}
+
+.dossier__link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 22px;
+  padding-bottom: 4px;
+  border-bottom: 1px solid var(--gold);
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--gold-deep);
+}
+
+.dossier__facts {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  margin: 0;
+}
+
+.dossier__facts div {
+  padding-left: 18px;
+  border-left: 1px solid rgba(120, 86, 30, 0.22);
+}
+
+.dossier__facts dt {
+  font-family: var(--mono);
+  font-size: 9.5px;
+  letter-spacing: 0.12em;
+  color: var(--muted);
+}
+
+.dossier__facts dd {
+  margin: 8px 0 0;
+  font-family: var(--serif);
+  font-size: 40px;
+  line-height: 1;
+  color: var(--ink);
+}
+
+.dossier__facts dd em {
+  font-style: normal;
+  font-family: var(--sans);
+  font-size: 11px;
+  color: var(--muted);
+  margin-left: 3px;
+}
+
 @media (max-width: 1080px) {
   .hero__art {
     min-height: 500px;
@@ -908,6 +1065,11 @@ const thread = [
   }
   .thread__intro > p {
     max-width: 100%;
+  }
+  .dossier__inner {
+    grid-template-columns: 1fr;
+    gap: 34px;
+    padding: 36px 30px;
   }
   .voices__grid {
     grid-template-columns: 1fr;
@@ -957,6 +1119,12 @@ const thread = [
   }
   .voices {
     padding: 68px 0;
+  }
+  .dossier {
+    padding-bottom: 70px;
+  }
+  .dossier__facts dd {
+    font-size: 32px;
   }
 }
 

@@ -75,12 +75,14 @@ function countFor(key) {
         <nav class="crumb" aria-label="面包屑">
           <RouterLink to="/">首页</RouterLink>
           <span>/</span>
+          <RouterLink to="/research">研究概况</RouterLink>
+          <span>/</span>
           <span>{{ teacher.name }}</span>
         </nav>
 
         <div class="t-hero__grid">
           <div class="t-hero__main">
-            <p class="eyebrow" v-reveal>{{ teacher.index }} / 执教教师 · {{ teacher.grade }}{{ teacher.subject }}</p>
+            <p class="eyebrow" v-reveal>{{ teacher.index }} / 研究课例 · {{ teacher.grade }}{{ teacher.subject }}</p>
             <h1 v-reveal="{ delay: 50 }">{{ teacher.name }}</h1>
             <p class="t-hero__en" v-reveal="{ delay: 80 }">{{ teacher.english }}</p>
             <p class="t-hero__school" v-reveal="{ delay: 100 }">
@@ -89,6 +91,7 @@ function countFor(key) {
             </p>
             <p class="t-hero__intro" v-reveal="{ delay: 140 }">{{ teacher.intro }}</p>
             <div class="t-hero__focus" v-reveal="{ delay: 180 }">
+              <span class="t-hero__case">{{ teacher.caseLabel }}</span>
               <span v-for="tag in teacher.focus" :key="tag">{{ tag }}</span>
             </div>
           </div>
@@ -96,7 +99,7 @@ function countFor(key) {
           <div class="t-hero__aside" v-reveal="{ delay: 120, y: 26 }">
             <div class="t-hero__cover">
               <img :src="asset(teacher.cover)" :alt="teacher.course.title" />
-              <span class="t-hero__cover-label">课堂封面 · {{ teacher.pptCount }} 页课件</span>
+              <span class="t-hero__cover-label">课例封面 · {{ teacher.pptCount }} 页课件</span>
             </div>
             <blockquote class="t-hero__quote">
               <span class="t-hero__quote-mark" aria-hidden="true">“</span>
@@ -121,7 +124,7 @@ function countFor(key) {
     <section class="t-section">
       <div class="wrap">
         <div class="section-head" v-reveal>
-          <span class="section-head__no">01 / 课程概览</span>
+          <span class="section-head__no">01 / 课例概览</span>
           <h2>{{ teacher.course.title }}</h2>
           <p>{{ teacher.course.subtitle }}</p>
         </div>
@@ -150,15 +153,24 @@ function countFor(key) {
             <span>{{ stage.note }}</span>
           </li>
         </ol>
+
+        <aside class="research-lens" v-reveal>
+          <div class="research-lens__head">
+            <span class="research-lens__label">研究视角</span>
+            <span class="research-lens__focus">{{ teacher.caseLabel }} · {{ teacher.researchFocus }}</span>
+          </div>
+          <p class="research-lens__question">{{ teacher.researchQuestion }}</p>
+          <p class="research-lens__note">{{ teacher.researchNote }}</p>
+        </aside>
       </div>
     </section>
 
     <section class="t-section t-section--soft">
       <div class="wrap">
         <div class="section-head" v-reveal>
-          <span class="section-head__no">02 / 课堂亮点</span>
+          <span class="section-head__no">02 / 课堂观察</span>
           <h2>这节课，特别在哪里</h2>
-          <p>从教学设计、课堂实录与教学反思中，整理出三个值得被看见的现场。</p>
+          <p>从教学设计、课堂实录与教学反思中，整理出三个值得被看见的现场，也作为课例研究的观察记录。</p>
         </div>
         <div class="highlights">
           <article
@@ -178,9 +190,9 @@ function countFor(key) {
     <section id="resources" class="t-section">
       <div class="wrap">
         <div class="section-head" v-reveal>
-          <span class="section-head__no">03 / 教学资源</span>
-          <h2>所有文件，在线可看</h2>
-          <p>共 {{ teacher.resources.length }} 项资源，包括课件、教学文档、互动应用与美篇二维码。</p>
+          <span class="section-head__no">03 / 课例资源</span>
+          <h2>课例材料，在线可看</h2>
+          <p>共 {{ teacher.resources.length }} 项过程性资源：教学课件、文档、互动应用与课堂记录。</p>
         </div>
 
         <div class="filters" role="tablist" aria-label="资源分类">
@@ -211,7 +223,7 @@ function countFor(key) {
 
         <p class="res-note">
           <AppIcon name="eye" :size="14" />
-          PowerPoint 课件已逐页转换为网页图片，Word 文档已转换为可读网页；原始 DOCX 可下载留存。互动应用首次打开需要联网。
+          PowerPoint 课件已逐页转换为网页图片，Word 文档已转换为可读网页；所有文档仅支持在线预览，不提供原文件下载。互动应用首次打开需要联网。
         </p>
       </div>
     </section>
@@ -219,13 +231,13 @@ function countFor(key) {
     <section class="next">
       <div class="wrap next__inner">
         <div class="next__copy" v-reveal>
-          <span class="eyebrow">下一位教师</span>
-          <h3>{{ other.name }} · {{ other.course.short }}</h3>
+          <span class="eyebrow">下一个课例</span>
+          <h3>{{ other.caseLabel }} · {{ other.name }} · {{ other.course.short }}</h3>
           <p>{{ other.course.description }}</p>
         </div>
         <RouterLink :to="`/teacher/${other.slug}`" class="next__link" v-reveal="{ delay: 80 }">
           <span>
-            进入 {{ other.name }} 的课堂
+            进入{{ other.caseLabel }} · {{ other.name }}的课堂
             <em>{{ other.grade }} · {{ other.subject }}</em>
           </span>
           <span class="next__arrow">
@@ -238,7 +250,7 @@ function countFor(key) {
 
   <div v-else class="not-found wrap">
     <span class="eyebrow">404</span>
-    <h1>没有找到这位老师</h1>
+    <h1>没有找到这个课例</h1>
     <RouterLink to="/" class="btn">返回首页</RouterLink>
   </div>
 </template>
@@ -345,6 +357,15 @@ function countFor(key) {
   color: var(--accent-ink);
   font-size: 11.5px;
   letter-spacing: 0.03em;
+}
+
+.t-hero__focus .t-hero__case {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+  font-family: var(--mono);
+  font-size: 10.5px;
+  letter-spacing: 0.1em;
 }
 
 .t-hero__aside {
@@ -614,6 +635,54 @@ function countFor(key) {
   color: var(--muted);
 }
 
+/* Research lens -------------------------------------------------- */
+.research-lens {
+  margin-top: 46px;
+  padding: 26px 32px 28px;
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--accent);
+  border-radius: 0 16px 16px 0;
+  background: linear-gradient(110deg, var(--wash), var(--paper-3) 72%);
+}
+
+.research-lens__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  margin-bottom: 14px;
+}
+
+.research-lens__label {
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.18em;
+  color: var(--muted);
+}
+
+.research-lens__focus {
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.06em;
+  color: var(--accent-ink);
+}
+
+.research-lens__question {
+  font-family: var(--serif);
+  font-size: 23px;
+  line-height: 1.6;
+  color: var(--ink);
+  max-width: 900px;
+}
+
+.research-lens__note {
+  margin-top: 12px;
+  max-width: 920px;
+  font-size: 13px;
+  line-height: 1.95;
+  color: var(--muted);
+}
+
 /* Highlights ----------------------------------------------------- */
 .highlights {
   display: grid;
@@ -873,6 +942,17 @@ function countFor(key) {
   }
   .highlight h3 {
     font-size: 23px;
+  }
+  .research-lens {
+    padding: 22px 20px 24px;
+  }
+  .research-lens__head {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .research-lens__question {
+    font-size: 19px;
   }
   .t-stats {
     grid-template-columns: repeat(2, minmax(0, 1fr));

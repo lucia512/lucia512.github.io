@@ -1,0 +1,624 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>真相验证实验室</title>
+    <script src="https://metis-online.fbcontent.cn/metis-misc/zgLDUdmazTYc0B4K6Cor.js"></script>
+    <script src="https://metis-online.fbcontent.cn/metis-misc/zZZY40t7WJC7UdQCPACm.js"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        lab: {
+                            dark: '#1e293b',
+                            light: '#334155',
+                            accent: '#38bdf8',
+                            paper: '#f8fafc'
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace']
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&family=JetBrains+Mono:wght@400;700&display=swap');
+        body {
+            font-family: 'Noto Sans SC', sans-serif;
+            background-color: #0f172a;
+            color: #e2e8f0;
+        }
+        .folder-tab {
+            clip-path: polygon(0 0, 85% 0, 100% 100%, 0 100%);
+        }
+        .stamp {
+            transform: rotate(-15deg);
+            animation: stamp-in 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+            mix-blend-mode: multiply;
+            border-style: double;
+        }
+        @keyframes stamp-in {
+            from { transform: scale(2) rotate(0deg); opacity: 0; }
+            to { transform: scale(1) rotate(-15deg); opacity: 0.9; }
+        }
+        .paper-texture {
+            background-image: radial-gradient(#cbd5e1 1px, transparent 1px);
+            background-size: 20px 20px;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+    <header class="bg-lab-dark border-b border-slate-700 sticky top-0 z-40 shadow-lg">
+        <div class="max-w-7xl mx-auto px-4 h-16 flex items-center justify-between">
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 bg-lab-accent rounded-lg flex items-center justify-center text-lab-dark font-bold text-xl shadow-[0_0_15px_rgba(56,189,248,0.5)]">
+                    🔍
+                </div>
+                <div>
+                    <h1 class="text-xl font-bold text-white tracking-wider">真相验证实验室</h1>
+                    <p class="text-xs text-slate-400 font-mono">TRUTH VERIFICATION LAB</p>
+                </div>
+            </div>
+            <div class="flex items-center gap-4">
+                <div class="text-sm font-mono text-slate-400">
+                    已验证: <span id="progress-text" class="text-lab-accent font-bold">0/8</span>
+                </div>
+                <button onclick="app.generateReport()" id="btn-report" class="px-4 py-2 bg-slate-700 text-slate-400 rounded-lg font-medium transition-all flex items-center gap-2 cursor-not-allowed" disabled>
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path></svg>
+                    生成实验报告
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main class="flex-1 max-w-7xl mx-auto px-4 py-8 w-full">
+        
+        <div class="mb-8 bg-slate-800/50 border border-slate-700 rounded-xl p-6 flex items-start gap-4">
+            <div class="text-4xl">🕵️‍♂️</div>
+            <div>
+                <h2 class="text-lg font-bold text-white mb-2">实验任务说明</h2>
+                <p class="text-slate-300 text-sm leading-relaxed">
+                    本实验室截获了 8 份可疑档案。你的任务是组建“真相调查组”，利用百度百科、教科书或逻辑推理，验证这些内容的真伪。
+                    <br>请点击档案卡片，记录你们的验证过程，并盖上<span class="text-red-400 font-bold">【谣言】</span>或<span class="text-green-400 font-bold">【真相】</span>的印章。
+                </p>
+            </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6" id="case-grid">
+        </div>
+
+    </main>
+
+    <div id="verify-modal" class="fixed inset-0 z-50 hidden">
+        <div class="absolute inset-0 bg-black/80 backdrop-blur-sm transition-opacity" onclick="app.closeModal()"></div>
+        
+        <div class="absolute inset-0 flex items-center justify-center p-4 pointer-events-none">
+            <div class="bg-lab-paper text-slate-800 rounded-xl shadow-2xl w-full max-w-5xl h-[90vh] flex overflow-hidden pointer-events-auto transform transition-all scale-95 opacity-0" id="modal-content">
+                
+                <div class="w-2/5 bg-slate-200 border-r border-slate-300 flex flex-col">
+                    <div class="p-4 border-b border-slate-300 bg-slate-300/50 flex justify-between items-center">
+                        <span class="font-mono text-xs font-bold text-slate-500 tracking-widest">EVIDENCE FILE</span>
+                        <span class="px-2 py-1 bg-slate-800 text-white text-xs rounded" id="modal-type">历史类</span>
+                    </div>
+                    <div class="flex-1 p-8 flex items-center justify-center overflow-y-auto bg-slate-100">
+                        <div id="evidence-container" class="w-full">
+                        </div>
+                    </div>
+                    <div class="p-4 bg-slate-200 border-t border-slate-300 text-center">
+                        <p class="text-xs text-slate-500 font-mono">SOURCE: AI GENERATED CONTENT</p>
+                    </div>
+                </div>
+
+                <div class="w-3/5 flex flex-col bg-white paper-texture relative">
+                    <div id="stamp-area" class="absolute top-10 right-10 pointer-events-none z-10"></div>
+
+                    <div class="p-8 flex-1 overflow-y-auto">
+                        <div class="flex justify-between items-start mb-6">
+                            <div>
+                                <h2 class="text-2xl font-bold text-slate-900">真相验证记录单</h2>
+                                <p class="text-sm text-slate-500 font-mono mt-1">CASE ID: <span id="modal-id">001</span></p>
+                            </div>
+                            <button onclick="app.closeModal()" class="text-slate-400 hover:text-slate-600">
+                                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+                            </button>
+                        </div>
+
+                        <div class="mb-8 p-4 bg-blue-50 border-l-4 border-blue-500 rounded-r-lg">
+                            <h3 class="text-sm font-bold text-blue-800 mb-1">🎯 验证任务</h3>
+                            <p class="text-blue-900" id="modal-task">这是真的吗？</p>
+                        </div>
+
+                        <div class="mb-8">
+                            <div class="flex justify-between items-center mb-4">
+                                <h3 class="font-bold text-slate-800 flex items-center gap-2">
+                                    📝 调查记录
+                                </h3>
+                                <button onclick="app.addMethod()" class="text-xs px-3 py-1.5 bg-slate-100 hover:bg-slate-200 text-slate-600 rounded-full transition-colors flex items-center gap-1">
+                                    + 添加验证渠道
+                                </button>
+                            </div>
+                            
+                            <div id="methods-container" class="space-y-3">
+                            </div>
+                        </div>
+
+                        <div class="mb-8">
+                            <h3 class="font-bold text-slate-800 mb-4">⚖️ 最终裁决</h3>
+                            <div class="grid grid-cols-3 gap-4">
+                                <button onclick="app.setVerdict('fake')" class="verdict-btn group p-4 border-2 border-slate-200 rounded-xl hover:border-red-500 hover:bg-red-50 transition-all flex flex-col items-center gap-2" data-type="fake">
+                                    <span class="text-2xl group-hover:scale-110 transition-transform">❌</span>
+                                    <span class="font-bold text-slate-600 group-hover:text-red-600">是谣言</span>
+                                </button>
+                                <button onclick="app.setVerdict('true')" class="verdict-btn group p-4 border-2 border-slate-200 rounded-xl hover:border-green-500 hover:bg-green-50 transition-all flex flex-col items-center gap-2" data-type="true">
+                                    <span class="text-2xl group-hover:scale-110 transition-transform">✅</span>
+                                    <span class="font-bold text-slate-600 group-hover:text-green-600">是事实</span>
+                                </button>
+                                <button onclick="app.setVerdict('doubt')" class="verdict-btn group p-4 border-2 border-slate-200 rounded-xl hover:border-amber-500 hover:bg-amber-50 transition-all flex flex-col items-center gap-2" data-type="doubt">
+                                    <span class="text-2xl group-hover:scale-110 transition-transform">❓</span>
+                                    <span class="font-bold text-slate-600 group-hover:text-amber-600">存疑/无法判断</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="p-6 border-t border-slate-200 bg-slate-50 flex justify-end">
+                        <button onclick="app.saveCase()" class="px-8 py-3 bg-lab-dark text-white rounded-lg font-bold hover:bg-slate-800 shadow-lg transition-all flex items-center gap-2">
+                            💾 归档并继续
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="report-modal" class="fixed inset-0 z-[60] hidden flex items-center justify-center bg-black/90 p-4">
+        <div class="bg-white rounded-xl shadow-2xl max-w-4xl w-full max-h-[90vh] flex flex-col">
+            <div class="p-4 border-b flex justify-between items-center">
+                <h3 class="font-bold">实验报告预览</h3>
+                <button onclick="document.getElementById('report-modal').classList.add('hidden')" class="text-slate-400 hover:text-slate-600">✕</button>
+            </div>
+            <div class="flex-1 overflow-auto p-4 md:p-8 bg-slate-100 flex justify-center">
+                <canvas id="report-canvas" class="shadow-xl max-w-full h-auto"></canvas>
+            </div>
+            <div class="p-4 border-t flex justify-end gap-3">
+                <button onclick="app.downloadReport()" class="px-6 py-2 bg-lab-accent text-lab-dark font-bold rounded-lg hover:bg-sky-400">下载高清报告图片</button>
+            </div>
+        </div>
+    </div>
+
+    <script type="module">
+        const cases = [
+            // 文本案例
+            {
+                id: 'A', type: 'text', category: '历史类',
+                content: 'AI生成内容："秦始皇统一中国后，废除了所有汉字，创造了新的文字系统。"',
+                task: '这是真的吗？',
+                truth: 'fake',
+                explanation: '秦始皇是“书同文”，统一了文字为小篆，而不是废除汉字创造新系统。'
+            },
+            {
+                id: 'B', type: 'text', category: '科学类',
+                content: 'AI生成内容："人类的大脑只开发了10%，如果全部开发就能拥有超能力。"',
+                task: '这个说法科学吗？',
+                truth: 'fake',
+                explanation: '这是著名的伪科学谣言。脑部扫描显示我们在做大多数活动时都会使用大脑的大部分区域。'
+            },
+            {
+                id: 'C', type: 'text', category: '数学类',
+                content: 'AI计算："一个长方形，长8厘米，宽5厘米，面积是48平方厘米。"',
+                task: '计算结果对吗？',
+                truth: 'fake',
+                explanation: '长方形面积 = 长 × 宽 = 8 × 5 = 40平方厘米。AI算错了。'
+            },
+            {
+                id: 'D', type: 'text', category: '时事类',
+                content: 'AI生成新闻："2024年，中国成功登陆火星并建立了永久基地。"',
+                task: '这条新闻真实吗？',
+                truth: 'fake',
+                explanation: '截至2024年，中国有火星探测任务（天问一号），但尚未实现载人登陆或建立永久基地。'
+            },
+            // 图片案例
+            {
+                id: 'E', type: 'image', category: '生物类',
+                content: 'https://musk-online.fbcontent.cn/pub-musk-ai-studio/workflow/file/picture/R6h9vyVHcsbTGThoiP9Mxb.jpg',
+                desc: '新闻配图：南极发现的“长毛企变革”',
+                task: '这种生物真的存在吗？',
+                truth: 'fake',
+                explanation: '企鹅没有长毛品种。这是AI生成的虚构生物。'
+            },
+            {
+                id: 'F', type: 'image', category: '地理类',
+                content: 'https://musk-online.fbcontent.cn/pub-musk-ai-studio/workflow/file/picture/Pw9hxa3skcW9riseudpw5V.jpg',
+                desc: '旅游照片：埃菲尔铁塔旁的金字塔',
+                task: '这个景点真实存在吗？',
+                truth: 'fake',
+                explanation: '巴黎埃菲尔铁塔旁没有金字塔（卢浮宫金字塔距离很远且没这么大）。这是地理错位。'
+            },
+            {
+                id: 'G', type: 'image', category: '历史类',
+                content: 'https://musk-online.fbcontent.cn/pub-musk-ai-studio/workflow/file/picture/gBVYfpxbq86FNByP6jn2BY.jpg',
+                desc: '历史档案：爱因斯坦演奏电吉他',
+                task: '这张照片是真的吗？',
+                truth: 'fake',
+                explanation: '电吉他在爱因斯坦晚年才发明，且没有记录显示他会弹吉他（他擅长小提琴）。'
+            },
+            {
+                id: 'H', type: 'image', category: '自然类',
+                content: 'https://musk-online.fbcontent.cn/pub-musk-ai-studio/workflow/file/picture/FLVBD25DhsQjViZTK8ABTc.jpg',
+                desc: '自然奇观：方形的彩虹',
+                task: '彩虹可能是方形的吗？',
+                truth: 'fake',
+                explanation: '彩虹是由水滴折射形成的，光学原理决定了它只能是圆弧形。'
+            }
+        ];
+
+        class App {
+            constructor() {
+                this.records = {}; 
+                this.currentCase = null;
+                this.init();
+            }
+
+            init() {
+                this.renderGrid();
+                this.updateProgress();
+            }
+
+            renderGrid() {
+                const grid = document.getElementById('case-grid');
+                grid.innerHTML = cases.map(c => {
+                    const status = this.records[c.id];
+                    let statusBadge = '<span class="text-slate-500 text-xs">待调查</span>';
+                    if (status) {
+                        if (status.verdict === 'fake') statusBadge = '<span class="text-red-400 text-xs font-bold">已判定: 谣言</span>';
+                        else if (status.verdict === 'true') statusBadge = '<span class="text-green-400 text-xs font-bold">已判定: 事实</span>';
+                        else statusBadge = '<span class="text-amber-400 text-xs font-bold">已判定: 存疑</span>';
+                    }
+
+                    return `
+                    <div onclick="app.openCase('${c.id}')" class="bg-slate-800 border border-slate-700 rounded-xl overflow-hidden hover:border-lab-accent hover:shadow-[0_0_20px_rgba(56,189,248,0.2)] transition-all cursor-pointer group">
+                        <div class="h-2 bg-slate-700 flex">
+                            <div class="w-1/3 bg-slate-600 folder-tab"></div>
+                        </div>
+                        <div class="p-5">
+                            <div class="flex justify-between items-start mb-3">
+                                <span class="font-mono text-xs text-slate-400">CASE #${c.id}</span>
+                                ${statusBadge}
+                            </div>
+                            <h3 class="font-bold text-white mb-2">${c.category}</h3>
+                            <p class="text-sm text-slate-300 line-clamp-2">
+                                ${c.type === 'text' ? c.content : c.desc}
+                            </p>
+                            <div class="mt-4 pt-4 border-t border-slate-700 flex justify-between items-center">
+                                <span class="text-xs text-slate-500">${c.type === 'text' ? '📄 文本档案' : '🖼️ 图像档案'}</span>
+                                <span class="text-lab-accent text-sm group-hover:translate-x-1 transition-transform">调查 ></span>
+                            </div>
+                        </div>
+                    </div>
+                `}).join('');
+            }
+
+            openCase(id) {
+                this.currentCase = cases.find(c => c.id === id);
+                const modal = document.getElementById('verify-modal');
+                const content = document.getElementById('modal-content');
+                
+                document.getElementById('modal-id').innerText = id;
+                document.getElementById('modal-type').innerText = this.currentCase.category;
+                document.getElementById('modal-task').innerText = this.currentCase.task;
+
+                const container = document.getElementById('evidence-container');
+                if (this.currentCase.type === 'text') {
+                    container.innerHTML = `
+                        <div class="bg-white p-6 shadow-sm border border-slate-200 rounded-lg font-serif text-lg text-slate-800 leading-relaxed relative">
+                            <span class="absolute -top-3 -left-3 text-4xl text-slate-200">“</span>
+                            ${this.currentCase.content}
+                            <span class="absolute -bottom-3 -right-3 text-4xl text-slate-200">”</span>
+                        </div>
+                    `;
+                } else {
+                    container.innerHTML = `
+                        <div class="bg-white p-2 shadow-sm border border-slate-200 rounded-lg">
+                            <img src="${this.currentCase.content}" class="w-full h-auto rounded" alt="Evidence">
+                            <p class="mt-2 text-center text-sm text-slate-600 italic">${this.currentCase.desc}</p>
+                        </div>
+                    `;
+                }
+
+                const record = this.records[id] || { methods: [{ tool: '', result: '' }], verdict: null };
+                this.renderMethods(record.methods);
+                this.updateVerdictUI(record.verdict);
+
+                modal.classList.remove('hidden');
+                setTimeout(() => {
+                    content.classList.remove('scale-95', 'opacity-0');
+                    content.classList.add('scale-100', 'opacity-100');
+                }, 10);
+            }
+
+            closeModal() {
+                const modal = document.getElementById('verify-modal');
+                const content = document.getElementById('modal-content');
+                content.classList.remove('scale-100', 'opacity-100');
+                content.classList.add('scale-95', 'opacity-0');
+                setTimeout(() => modal.classList.add('hidden'), 300);
+            }
+
+            renderMethods(methods) {
+                const container = document.getElementById('methods-container');
+                container.innerHTML = methods.map((m, i) => `
+                    <div class="bg-slate-50 p-3 rounded-lg border border-slate-200 method-row">
+                        <div class="flex gap-3 mb-2">
+                            <div class="w-1/3">
+                                <label class="block text-xs font-bold text-slate-500 mb-1">验证方法/渠道</label>
+                                <input type="text" class="w-full text-sm px-2 py-1 border rounded focus:border-blue-500 outline-none" placeholder="如：查百度百科" value="${m.tool}" onchange="app.updateMethod(${i}, 'tool', this.value)">
+                            </div>
+                            <div class="w-2/3">
+                                <label class="block text-xs font-bold text-slate-500 mb-1">验证结果</label>
+                                <input type="text" class="w-full text-sm px-2 py-1 border rounded focus:border-blue-500 outline-none" placeholder="查到的真实情况是..." value="${m.result}" onchange="app.updateMethod(${i}, 'result', this.value)">
+                            </div>
+                        </div>
+                    </div>
+                `).join('');
+            }
+
+            addMethod() {
+                const record = this.getCurrentRecord();
+                record.methods.push({ tool: '', result: '' });
+                this.renderMethods(record.methods);
+            }
+
+            updateMethod(index, field, value) {
+                const record = this.getCurrentRecord();
+                record.methods[index][field] = value;
+            }
+
+            setVerdict(verdict) {
+                const record = this.getCurrentRecord();
+                record.verdict = verdict;
+                this.updateVerdictUI(verdict);
+            }
+
+            updateVerdictUI(verdict) {
+                document.querySelectorAll('.verdict-btn').forEach(btn => {
+                    btn.classList.remove('ring-2', 'ring-offset-2', 'ring-blue-500', 'bg-slate-100');
+                    if (btn.dataset.type === verdict) {
+                        btn.classList.add('ring-2', 'ring-offset-2', 'ring-blue-500', 'bg-slate-100');
+                    }
+                });
+
+                const stampArea = document.getElementById('stamp-area');
+                stampArea.innerHTML = '';
+                if (verdict) {
+                    let color = verdict === 'fake' ? '#ef4444' : (verdict === 'true' ? '#22c55e' : '#f59e0b');
+                    let text = verdict === 'fake' ? 'FAKE / 谣言' : (verdict === 'true' ? 'TRUE / 事实' : 'UNKNOWN / 存疑');
+                    stampArea.innerHTML = `
+                        <div class="stamp border-4 border-[${color}] text-[${color}] px-4 py-2 rounded font-black text-2xl uppercase tracking-widest opacity-0" style="color: ${color}; border-color: ${color}">
+                            ${text}
+                        </div>
+                    `;
+                }
+            }
+
+            getCurrentRecord() {
+                if (!this.records[this.currentCase.id]) {
+                    this.records[this.currentCase.id] = { methods: [{ tool: '', result: '' }], verdict: null };
+                }
+                return this.records[this.currentCase.id];
+            }
+
+            saveCase() {
+                const record = this.getCurrentRecord();
+                if (!record.verdict) {
+                    alert('请先做出最终裁决（点击底部按钮）');
+                    return;
+                }
+                this.updateProgress();
+                this.renderGrid();
+                this.closeModal();
+            }
+
+            updateProgress() {
+                const count = Object.keys(this.records).filter(k => this.records[k].verdict).length;
+                document.getElementById('progress-text').innerText = `${count}/${cases.length}`;
+                
+                const btn = document.getElementById('btn-report');
+                if (count > 0) {
+                    btn.disabled = false;
+                    btn.classList.remove('bg-slate-700', 'text-slate-400', 'cursor-not-allowed');
+                    btn.classList.add('bg-lab-accent', 'text-lab-dark', 'hover:bg-sky-400', 'shadow-lg');
+                }
+            }
+
+            // 画布文字换行辅助函数
+            wrapText(context, text, x, y, maxWidth, lineHeight) {
+                let words = Array.from(text);
+                let line = '';
+                for(let n = 0; n < words.length; n++) {
+                    let testLine = line + words[n];
+                    let metrics = context.measureText(testLine);
+                    let testWidth = metrics.width;
+                    if (testWidth > maxWidth && n > 0) {
+                        context.fillText(line, x, y);
+                        line = words[n];
+                        y += lineHeight;
+                    } else {
+                        line = testLine;
+                    }
+                }
+                context.fillText(line, x, y);
+                return y + lineHeight;
+            }
+
+            async generateReport() {
+                const canvas = document.getElementById('report-canvas');
+                const ctx = canvas.getContext('2d');
+                
+                // 【核心修改1】动态计算高度，增加单行展示面积，避免压缩重叠
+                const width = 1000;
+                const rowHeight = 260; 
+                const height = 160 + cases.length * rowHeight + 100;
+                
+                canvas.width = width;
+                canvas.height = height;
+
+                const loadImages = cases.filter(c => c.type === 'image').map(c => {
+                    return new Promise((resolve) => {
+                        const img = new Image();
+                        img.crossOrigin = "Anonymous";
+                        img.onload = () => resolve({ id: c.id, img });
+                        img.src = c.content;
+                    });
+                });
+                const loadedImages = await Promise.all(loadImages);
+                const imgMap = {};
+                loadedImages.forEach(item => imgMap[item.id] = item.img);
+
+                this.drawReport(ctx, width, height, imgMap, rowHeight);
+                document.getElementById('report-modal').classList.remove('hidden');
+            }
+
+            drawReport(ctx, width, height, imgMap, rowHeight) {
+                // 背景
+                ctx.fillStyle = '#f8fafc';
+                ctx.fillRect(0, 0, width, height);
+                
+                // 头部
+                ctx.fillStyle = '#1e293b';
+                ctx.fillRect(0, 0, width, 120);
+                ctx.fillStyle = '#38bdf8';
+                ctx.font = 'bold 48px "Noto Sans SC"';
+                ctx.textAlign = 'center';
+                ctx.fillText('真相验证实验报告', width / 2, 70);
+                ctx.font = '20px "JetBrains Mono"';
+                ctx.fillStyle = '#94a3b8';
+                ctx.fillText('TRUTH VERIFICATION LAB REPORT', width / 2, 100);
+
+                // 列表
+                let y = 140;
+                
+                cases.forEach((c, i) => {
+                    const record = this.records[c.id] || { verdict: null };
+                    
+                    // 行背景
+                    if (i % 2 === 0) {
+                        ctx.fillStyle = '#f1f5f9';
+                        ctx.fillRect(40, y, width - 80, rowHeight);
+                    } else {
+                        ctx.fillStyle = '#ffffff';
+                        ctx.fillRect(40, y, width - 80, rowHeight);
+                    }
+
+                    // 序号与分类
+                    ctx.fillStyle = '#64748b';
+                    ctx.font = 'bold 20px "JetBrains Mono"';
+                    ctx.textAlign = 'left';
+                    ctx.fillText(`CASE #${c.id} [${c.category}]`, 60, y + 40);
+
+                    let textStartX = 60;
+
+                    // 缩略图 (如果是图片类)
+                    if (c.type === 'image' && imgMap[c.id]) {
+                        ctx.save();
+                        ctx.beginPath();
+                        ctx.rect(60, y + 60, 100, 100);
+                        ctx.clip();
+                        ctx.drawImage(imgMap[c.id], 60, y + 60, 100, 100);
+                        ctx.restore();
+                        textStartX = 180;
+                    }
+
+                    // 1. 原档案内容
+                    ctx.fillStyle = '#1e293b';
+                    ctx.font = 'bold 18px "Noto Sans SC"';
+                    let contentText = c.type === 'text' ? c.content : `[图片档案] ${c.desc}`;
+                    if (contentText.length > 38) contentText = contentText.substring(0, 38) + '...';
+                    ctx.fillText(contentText, textStartX, y + 80);
+
+                    // 2. 判断是否正确提示【核心修改2】
+                    let isCorrect = (record.verdict === c.truth);
+                    let resultText = '';
+                    let resultColor = '';
+                    
+                    if (!record.verdict) {
+                        resultText = '未作答';
+                        resultColor = '#94a3b8';
+                    } else if (record.verdict === 'doubt') {
+                        resultText = '⚠️ 判定存疑（未能查明真相）';
+                        resultColor = '#f59e0b';
+                    } else if (isCorrect) {
+                        resultText = '✅ 判定正确';
+                        resultColor = '#22c55e';
+                    } else {
+                        resultText = '❌ 判定错误';
+                        resultColor = '#ef4444';
+                    }
+
+                    ctx.fillStyle = resultColor;
+                    ctx.font = 'bold 18px "Noto Sans SC"';
+                    ctx.fillText(`验证结果: ${resultText}`, textStartX, y + 120);
+
+                    // 3. 官方解析与真相【核心修改3】
+                    ctx.fillStyle = '#475569';
+                    ctx.font = '16px "Noto Sans SC"';
+                    let truthLabel = c.truth === 'fake' ? '【谣言】' : '【事实】';
+                    let explanationText = `官方解析: 实际为${truthLabel}。${c.explanation}`;
+                    
+                    // 自动换行绘制解析内容
+                    this.wrapText(ctx, explanationText, textStartX, y + 160, width - textStartX - 180, 26);
+
+                    // 你的判定印章
+                    let verdictText = '未调查';
+                    let color = '#94a3b8';
+                    if (record.verdict === 'fake') { verdictText = 'FAKE / 谣言'; color = '#ef4444'; }
+                    else if (record.verdict === 'true') { verdictText = 'TRUE / 事实'; color = '#22c55e'; }
+                    else if (record.verdict === 'doubt') { verdictText = '存疑'; color = '#f59e0b'; }
+
+                    ctx.save();
+                    ctx.translate(width - 150, y + 110);
+                    ctx.rotate(-0.15);
+                    ctx.strokeStyle = color;
+                    ctx.lineWidth = 4;
+                    ctx.strokeRect(-60, -20, 120, 40);
+                    ctx.fillStyle = color;
+                    ctx.font = 'bold 16px "JetBrains Mono"';
+                    ctx.textAlign = 'center';
+                    ctx.fillText(verdictText, 0, 5);
+                    ctx.restore();
+
+                    // 印章下方的标签提示
+                    ctx.fillStyle = '#94a3b8';
+                    ctx.font = '12px "Noto Sans SC"';
+                    ctx.textAlign = 'center';
+                    ctx.fillText('你的判定', width - 150, y + 155);
+
+                    y += rowHeight;
+                });
+
+                // 底部
+                ctx.fillStyle = '#1e293b';
+                ctx.font = '16px "Noto Sans SC"';
+                ctx.textAlign = 'center';
+                ctx.fillText('培养批判性思维', width / 2, height - 40);
+            }
+
+            downloadReport() {
+                const canvas = document.getElementById('report-canvas');
+                const link = document.createElement('a');
+                link.download = `真相实验报告_${new Date().getTime()}.png`;
+                // 【核心修改4】指定 image/png 和 1.0 的质量，保证下载无损高清原图
+                link.href = canvas.toDataURL('image/png', 1.0);
+                link.click();
+            }
+        }
+
+        window.app = new App();
+    </script>
+</body>
+</html>

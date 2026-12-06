@@ -1,0 +1,11 @@
+node_modules/
+dist/
+.vite/
+.DS_Store
+Thumbs.db
+*.log
+
+# 原始教学素材体积较大（单份课件最大 303 MB），不纳入 Git。
+# 网站使用的预览文件由 scripts/build_previews.py 生成并提交在 public/ 下。
+/慧眼识AI，理性辨真假/
+/摘掉AI的“有色眼镜”/

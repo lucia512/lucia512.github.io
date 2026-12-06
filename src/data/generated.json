@@ -1,0 +1,292 @@
+{
+  "yang": {
+    "ppt": {
+      "count": 32,
+      "cover": "previews/yang/ppt/cover.webp",
+      "slides": [
+        "previews/yang/ppt/slide-01.webp",
+        "previews/yang/ppt/slide-02.webp",
+        "previews/yang/ppt/slide-03.webp",
+        "previews/yang/ppt/slide-04.webp",
+        "previews/yang/ppt/slide-05.webp",
+        "previews/yang/ppt/slide-06.webp",
+        "previews/yang/ppt/slide-07.webp",
+        "previews/yang/ppt/slide-08.webp",
+        "previews/yang/ppt/slide-09.webp",
+        "previews/yang/ppt/slide-10.webp",
+        "previews/yang/ppt/slide-11.webp",
+        "previews/yang/ppt/slide-12.webp",
+        "previews/yang/ppt/slide-13.webp",
+        "previews/yang/ppt/slide-14.webp",
+        "previews/yang/ppt/slide-15.webp",
+        "previews/yang/ppt/slide-16.webp",
+        "previews/yang/ppt/slide-17.webp",
+        "previews/yang/ppt/slide-18.webp",
+        "previews/yang/ppt/slide-19.webp",
+        "previews/yang/ppt/slide-20.webp",
+        "previews/yang/ppt/slide-21.webp",
+        "previews/yang/ppt/slide-22.webp",
+        "previews/yang/ppt/slide-23.webp",
+        "previews/yang/ppt/slide-24.webp",
+        "previews/yang/ppt/slide-25.webp",
+        "previews/yang/ppt/slide-26.webp",
+        "previews/yang/ppt/slide-27.webp",
+        "previews/yang/ppt/slide-28.webp",
+        "previews/yang/ppt/slide-29.webp",
+        "previews/yang/ppt/slide-30.webp",
+        "previews/yang/ppt/slide-31.webp",
+        "previews/yang/ppt/slide-32.webp"
+      ],
+      "thumbs": [
+        "previews/yang/ppt/thumb-01.webp",
+        "previews/yang/ppt/thumb-02.webp",
+        "previews/yang/ppt/thumb-03.webp",
+        "previews/yang/ppt/thumb-04.webp",
+        "previews/yang/ppt/thumb-05.webp",
+        "previews/yang/ppt/thumb-06.webp",
+        "previews/yang/ppt/thumb-07.webp",
+        "previews/yang/ppt/thumb-08.webp",
+        "previews/yang/ppt/thumb-09.webp",
+        "previews/yang/ppt/thumb-10.webp",
+        "previews/yang/ppt/thumb-11.webp",
+        "previews/yang/ppt/thumb-12.webp",
+        "previews/yang/ppt/thumb-13.webp",
+        "previews/yang/ppt/thumb-14.webp",
+        "previews/yang/ppt/thumb-15.webp",
+        "previews/yang/ppt/thumb-16.webp",
+        "previews/yang/ppt/thumb-17.webp",
+        "previews/yang/ppt/thumb-18.webp",
+        "previews/yang/ppt/thumb-19.webp",
+        "previews/yang/ppt/thumb-20.webp",
+        "previews/yang/ppt/thumb-21.webp",
+        "previews/yang/ppt/thumb-22.webp",
+        "previews/yang/ppt/thumb-23.webp",
+        "previews/yang/ppt/thumb-24.webp",
+        "previews/yang/ppt/thumb-25.webp",
+        "previews/yang/ppt/thumb-26.webp",
+        "previews/yang/ppt/thumb-27.webp",
+        "previews/yang/ppt/thumb-28.webp",
+        "previews/yang/ppt/thumb-29.webp",
+        "previews/yang/ppt/thumb-30.webp",
+        "previews/yang/ppt/thumb-31.webp",
+        "previews/yang/ppt/thumb-32.webp"
+      ],
+      "sourceSize": 95904952
+    },
+    "docs": {
+      "design": {
+        "preview": "previews/yang/docs/design/index.html",
+        "download": "files/yang/design.docx",
+        "size": 27810,
+        "images": 0,
+        "paragraphs": 3,
+        "tables": 1
+      },
+      "task": {
+        "preview": "previews/yang/docs/task/index.html",
+        "download": "files/yang/task.docx",
+        "size": 22536,
+        "images": 0,
+        "paragraphs": 2,
+        "tables": 1
+      },
+      "reflection": {
+        "preview": "previews/yang/docs/reflection/index.html",
+        "download": "files/yang/reflection.docx",
+        "size": 21813,
+        "images": 0,
+        "paragraphs": 27,
+        "tables": 0
+      },
+      "discussion": {
+        "preview": "previews/yang/docs/discussion/index.html",
+        "download": "files/yang/discussion.docx",
+        "size": 142235,
+        "images": 1,
+        "paragraphs": 2,
+        "tables": 1
+      },
+      "homework": {
+        "preview": "previews/yang/docs/homework/index.html",
+        "download": "files/yang/homework.docx",
+        "size": 19811,
+        "images": 0,
+        "paragraphs": 3,
+        "tables": 1
+      }
+    },
+    "apps": {
+      "items": {
+        "health": {
+          "preview": "apps/ai-health.html",
+          "size": 72937
+        },
+        "lab": {
+          "preview": "apps/ai-truth-lab.html",
+          "size": 32973
+        }
+      },
+      "covers": {
+        "health": "apps/health.webp",
+        "lab": "apps/lab.webp"
+      }
+    },
+    "qr": [
+      {
+        "slug": "trial-1",
+        "src": "previews/yang/qr/trial-1.png",
+        "width": 400,
+        "height": 400
+      },
+      {
+        "slug": "trial-2",
+        "src": "previews/yang/qr/trial-2.png",
+        "width": 400,
+        "height": 400
+      }
+    ]
+  },
+  "liu": {
+    "ppt": {
+      "count": 35,
+      "cover": "previews/liu/ppt/cover.webp",
+      "slides": [
+        "previews/liu/ppt/slide-01.webp",
+        "previews/liu/ppt/slide-02.webp",
+        "previews/liu/ppt/slide-03.webp",
+        "previews/liu/ppt/slide-04.webp",
+        "previews/liu/ppt/slide-05.webp",
+        "previews/liu/ppt/slide-06.webp",
+        "previews/liu/ppt/slide-07.webp",
+        "previews/liu/ppt/slide-08.webp",
+        "previews/liu/ppt/slide-09.webp",
+        "previews/liu/ppt/slide-10.webp",
+        "previews/liu/ppt/slide-11.webp",
+        "previews/liu/ppt/slide-12.webp",
+        "previews/liu/ppt/slide-13.webp",
+        "previews/liu/ppt/slide-14.webp",
+        "previews/liu/ppt/slide-15.webp",
+        "previews/liu/ppt/slide-16.webp",
+        "previews/liu/ppt/slide-17.webp",
+        "previews/liu/ppt/slide-18.webp",
+        "previews/liu/ppt/slide-19.webp",
+        "previews/liu/ppt/slide-20.webp",
+        "previews/liu/ppt/slide-21.webp",
+        "previews/liu/ppt/slide-22.webp",
+        "previews/liu/ppt/slide-23.webp",
+        "previews/liu/ppt/slide-24.webp",
+        "previews/liu/ppt/slide-25.webp",
+        "previews/liu/ppt/slide-26.webp",
+        "previews/liu/ppt/slide-27.webp",
+        "previews/liu/ppt/slide-28.webp",
+        "previews/liu/ppt/slide-29.webp",
+        "previews/liu/ppt/slide-30.webp",
+        "previews/liu/ppt/slide-31.webp",
+        "previews/liu/ppt/slide-32.webp",
+        "previews/liu/ppt/slide-33.webp",
+        "previews/liu/ppt/slide-34.webp",
+        "previews/liu/ppt/slide-35.webp"
+      ],
+      "thumbs": [
+        "previews/liu/ppt/thumb-01.webp",
+        "previews/liu/ppt/thumb-02.webp",
+        "previews/liu/ppt/thumb-03.webp",
+        "previews/liu/ppt/thumb-04.webp",
+        "previews/liu/ppt/thumb-05.webp",
+        "previews/liu/ppt/thumb-06.webp",
+        "previews/liu/ppt/thumb-07.webp",
+        "previews/liu/ppt/thumb-08.webp",
+        "previews/liu/ppt/thumb-09.webp",
+        "previews/liu/ppt/thumb-10.webp",
+        "previews/liu/ppt/thumb-11.webp",
+        "previews/liu/ppt/thumb-12.webp",
+        "previews/liu/ppt/thumb-13.webp",
+        "previews/liu/ppt/thumb-14.webp",
+        "previews/liu/ppt/thumb-15.webp",
+        "previews/liu/ppt/thumb-16.webp",
+        "previews/liu/ppt/thumb-17.webp",
+        "previews/liu/ppt/thumb-18.webp",
+        "previews/liu/ppt/thumb-19.webp",
+        "previews/liu/ppt/thumb-20.webp",
+        "previews/liu/ppt/thumb-21.webp",
+        "previews/liu/ppt/thumb-22.webp",
+        "previews/liu/ppt/thumb-23.webp",
+        "previews/liu/ppt/thumb-24.webp",
+        "previews/liu/ppt/thumb-25.webp",
+        "previews/liu/ppt/thumb-26.webp",
+        "previews/liu/ppt/thumb-27.webp",
+        "previews/liu/ppt/thumb-28.webp",
+        "previews/liu/ppt/thumb-29.webp",
+        "previews/liu/ppt/thumb-30.webp",
+        "previews/liu/ppt/thumb-31.webp",
+        "previews/liu/ppt/thumb-32.webp",
+        "previews/liu/ppt/thumb-33.webp",
+        "previews/liu/ppt/thumb-34.webp",
+        "previews/liu/ppt/thumb-35.webp"
+      ],
+      "sourceSize": 303720621
+    },
+    "docs": {
+      "design": {
+        "preview": "previews/liu/docs/design/index.html",
+        "download": "files/liu/design.docx",
+        "size": 27734,
+        "images": 0,
+        "paragraphs": 3,
+        "tables": 1
+      },
+      "worksheet": {
+        "preview": "previews/liu/docs/worksheet/index.html",
+        "download": "files/liu/worksheet.docx",
+        "size": 272571,
+        "images": 6,
+        "paragraphs": 40,
+        "tables": 2
+      },
+      "reflection": {
+        "preview": "previews/liu/docs/reflection/index.html",
+        "download": "files/liu/reflection.docx",
+        "size": 15076,
+        "images": 0,
+        "paragraphs": 10,
+        "tables": 0
+      },
+      "discussion": {
+        "preview": "previews/liu/docs/discussion/index.html",
+        "download": "files/liu/discussion.docx",
+        "size": 324003,
+        "images": 1,
+        "paragraphs": 2,
+        "tables": 1
+      },
+      "case": {
+        "preview": "previews/liu/docs/case/index.html",
+        "download": "files/liu/case.docx",
+        "size": 1637650,
+        "images": 5,
+        "paragraphs": 3,
+        "tables": 1
+      }
+    },
+    "qr": [
+      {
+        "slug": "trial-1",
+        "src": "previews/liu/qr/trial-1.jpg",
+        "width": 156,
+        "height": 132
+      },
+      {
+        "slug": "trial-2",
+        "src": "previews/liu/qr/trial-2.jpg",
+        "width": 181,
+        "height": 158
+      },
+      {
+        "slug": "promotion",
+        "src": "previews/liu/qr/promotion.jpg",
+        "width": 144,
+        "height": 136
+      }
+    ]
+  }
+}

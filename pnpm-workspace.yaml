@@ -1,0 +1,6 @@
+packages:
+  - '.'
+
+# Keep installs non-blocking when a dependency's postinstall script is skipped.
+# esbuild's platform binary ships as an optional dependency, so Vite still builds.
+strictDepBuilds: false
